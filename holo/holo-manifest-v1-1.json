@@ -1,0 +1,24 @@
+{
+ "artifacts": [
+  ".gitattributes",
+  "Dockerfile",
+  "README.md",
+  "assets",
+  "assets/szl-card",
+  "assets/szl-card/mesh-receipts.svg",
+  "assets/szl-card/org-context.svg",
+  "data",
+  "data/receipts.jsonl",
+  "data/summary_final.csv",
+  "default.conf",
+  "index.html",
+  "style.css"
+ ],
+ "generated_utc": "2026-11-26T23:34:48Z",
+ "head": "881108ab66f858285514f3f43adbf74a7c8532d9",
+ "kind": "space",
+ "renderer": "device stdlib fibonacci-axon v11",
+ "repo": "SZLHOLDINGS/szl-energy-ledger",
+ "schema": "szl-holo-card/v1.1-ds-sp",
+ "sig_namespace": "file"
+}
