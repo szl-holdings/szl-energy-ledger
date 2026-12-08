@@ -1,0 +1,33 @@
+{
+  "source": "hf://spaces/SZLHOLDINGS/szl-energy-ledger",
+  "mirrored_at": "2026-12-08",
+  "method": "estate-wire LAP148: HF fs cat -> GitHub contents API, verbatim text mirror",
+  "files": [
+    {
+      "path": "Dockerfile",
+      "bytes": 15
+    },
+    {
+      "path": "README.md",
+      "bytes": 15
+    },
+    {
+      "path": "default.conf",
+      "bytes": 15
+    },
+    {
+      "path": "index.html",
+      "bytes": 15
+    },
+    {
+      "path": "style.css",
+      "bytes": 15
+    }
+  ],
+  "skipped": [
+    {
+      "path": ".gitattributes",
+      "reason": "HF LFS artifact, not applicable on GitHub"
+    }
+  ]
+}
