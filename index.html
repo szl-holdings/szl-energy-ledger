@@ -1,1 +1,303 @@
-[object Object]
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SZL Estate Energy Ledger — measured, chained, verifiable</title>
+<style>
+:root{--bg:#0a0e14;--panel:#111826;--panel2:#0d1420;--line:#1e2a3d;--tx:#e6edf3;--dim:#8b98a9;--gold:#f5c542;--green:#3fb950;--red:#f85149;--blue:#58a6ff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--tx);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.5;padding:24px}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:26px;font-weight:700;letter-spacing:.5px}
+h1 .gold{color:var(--gold)}
+.sub{color:var(--dim);margin:6px 0 20px;font-size:14px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.badge{font-size:12px;border:1px solid var(--line);border-radius:20px;padding:4px 12px;color:var(--dim);background:var(--panel2)}
+.badge b{color:var(--tx)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card .n{font-size:26px;font-weight:700}
+.card .l{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+#verifyBox{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:22px}
+#verifyBox h2{font-size:16px;margin-bottom:8px}
+#verifyBox p{color:var(--dim);font-size:13px;margin-bottom:12px}
+button{background:var(--gold);color:#111;border:0;border-radius:8px;padding:10px 18px;font-weight:700;font-size:14px;cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}
+#vres{margin-top:12px;font-size:14px;white-space:pre-wrap}
+.ok{color:var(--green)}.bad{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--panel)}
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.table-scroll:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.table-scroll table{border:0}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{background:var(--panel2);color:var(--dim);font-weight:600;cursor:pointer;user-select:none;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+tr:hover td{background:#15203350}
+.num{font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;font-weight:600}
+.tag.MEASURED{background:#0f2e18;color:var(--green);border:1px solid #1b4d26}
+.tag.UNAVAILABLE{background:#2e1512;color:var(--red);border:1px solid #552019}
+h3{margin:26px 0 10px;font-size:16px}
+.classgrp{margin-bottom:12px}
+.classgrp h4{font-size:13px;color:var(--gold);margin-bottom:4px}
+.classgrp ul{list-style:none;color:var(--dim);font-size:13px}
+.classgrp li{padding:3px 0;border-bottom:1px dashed #14202f}
+.note{color:var(--dim);font-size:12px;max-width:760px;margin-top:4px}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--blue);font-size:12px}
+pre{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px;font-size:11px;overflow:auto;color:var(--dim);margin-top:8px}
+footer{margin-top:34px;color:var(--dim);font-size:12px;border-top:1px solid var(--line);padding-top:16px}
+a{color:var(--blue)}
+.search{width:100%;padding:10px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--tx);font-size:14px;margin-bottom:12px}
+.mini{color:var(--dim);font-size:11px}
+body{overflow-wrap:anywhere}
+#lb .sort-control{display:block;width:100%;min-width:44px;min-height:44px;padding:4px 6px;background:transparent;color:inherit;text-align:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;border-radius:4px}
+#lb th{padding:0}
+#lb th[aria-sort] .sort-control{color:var(--gold)}
+#lb .sort-control:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+#lb .cell-label{display:none}
+#q,#vbtn{min-height:44px}
+summary{min-height:44px;padding:12px 0}
+@media(max-width:760px){
+  body{padding:12px}
+  #lb{display:block;border:0;background:transparent;overflow:visible}
+  #lb thead,#lb tbody{display:block}
+  #lb thead tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;border:1px solid var(--line);background:var(--line)}
+  #lb th{display:block;min-width:0;border:0;text-align:center}
+  #lb tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+  #lb td{display:block;min-width:0;padding:6px 10px;text-align:left}
+  #lb td:first-child{grid-column:1/-1}
+  #lb .cell-label{display:block;color:var(--dim);font-size:11px;font-weight:600}
+  #lb td:last-child{border-bottom:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>SZL Estate <span class="gold">Energy Ledger</span></h1>
+<div class="sub">Every model in the SZLHOLDINGS estate, energy-measured on real hardware (NVIDIA A6000, 100 ms NVML sampling). Receipts are hash-chained (SHA-256, genesis 64&times;0) and verifiable <b>in your browser, offline, with zero trust in us</b>. Fail-closed: models we could not measure say so, with the reason.</div>
+<div class="badges">
+<div class="badge">schema <b>szl_energy_attest/receipt@1</b></div>
+<div class="badge">node <b>vm1-a6000-shared-resident-server</b></div>
+<div class="badge">battery <b>2026-11-15</b></div>
+<div class="badge">&lambda; <b>Conjecture 1 (advisory; trust never 100%)</b></div>
+</div>
+
+<div class="grid">
+<div class="card"><div class="n" id="sTotal">…</div><div class="l">models attested</div></div>
+<div class="card"><div class="n" id="sMeasured">…</div><div class="l">measured (real joules)</div></div>
+<div class="card"><div class="n" id="sUnavail">…</div><div class="l">honest unavailable</div></div>
+<div class="card"><div class="n" id="sBest">…</div><div class="l">best J / 1k tokens</div></div>
+</div>
+
+<div id="verifyBox">
+<h2>Verify the receipt chain yourself</h2>
+<p>This page re-computes every receipt's SHA-256 digest in your browser and checks the full chain — body digest, link digest, and prev-links back to genesis. Nothing is trusted from the server except the raw receipt bytes, which you can also <a href="data/receipts.jsonl" download>download</a> and verify offline with the Python snippet below.</p>
+<button id="vbtn" onclick="verifyChain()">Verify chain</button>
+<div id="vres" class="mini">Not verified yet.</div>
+</div>
+
+<input class="search" id="q" placeholder="filter models…" oninput="render()">
+
+<h3>Energy leaderboard <span class="mini">(sorted by J per 1k generated tokens — lower is better)</span></h3>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Energy leaderboard measurements"><table id="lb" role="table" aria-label="Energy leaderboard"><thead role="rowgroup"><tr role="row">
+<th scope="col" role="columnheader" data-k="model"><button type="button" class="sort-control" aria-label="Sort by model">model</button></th><th scope="col" role="columnheader" data-k="label"><button type="button" class="sort-control" aria-label="Sort by status">status</button></th><th scope="col" role="columnheader" data-k="j1k"><button type="button" class="sort-control" aria-label="Sort by J/1k tok">J/1k tok</button></th>
+<th scope="col" role="columnheader" data-k="load"><button type="button" class="sort-control" aria-label="Sort by load J">load J</button></th><th scope="col" role="columnheader" data-k="idle"><button type="button" class="sort-control" aria-label="Sort by idle W">idle W</button></th><th scope="col" role="columnheader" data-k="steady"><button type="button" class="sort-control" aria-label="Sort by steady W">steady W</button></th>
+<th scope="col" role="columnheader" data-k="peak"><button type="button" class="sort-control" aria-label="Sort by peak W">peak W</button></th><th scope="col" role="columnheader" data-k="vram"><button type="button" class="sort-control" aria-label="Sort by VRAM MB">VRAM MB</button></th><th scope="col" role="columnheader" data-k="kind"><button type="button" class="sort-control" aria-label="Sort by kind">kind</button></th>
+</tr></thead><tbody role="rowgroup"></tbody></table></div>
+
+<h3>Not measured — and why (fail-closed honesty)</h3>
+<div id="unavail"></div>
+
+<h3>Methodology</h3>
+<div class="note">Per model, 6 probes: <b>P1</b> load energy (J) &middot; <b>P2</b> resident idle power (W, 10 s) &middot; <b>P3</b> warmup generation (16 tokens) &middot; <b>P4</b> steady generation (3&times;64 tokens, integrated joules) &middot; <b>P5</b> peak draw (W) &middot; <b>P6</b> J per 1,000 generated tokens. Adapters are measured on their resolved base model (stacked LoRA chains resolved recursively). GGUF files whose architecture the measurement stack cannot load are recorded UNAVAILABLE rather than estimated — no fabricated joules, ever. Generation: HF <code>transformers</code>, greedy decoding, bf16, CUDA. Your serving stack's absolute numbers will differ — these receipts attest <i>these</i> runs, not a universal constant.</div>
+<details><summary>Offline verification (Python, no browser needed)</summary>
+<pre>import json, hashlib
+sha = lambda o: hashlib.sha256(json.dumps(o, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+prev = "0" * 64
+for line in open("receipts.jsonl"):
+    r = json.loads(line)
+    assert sha(r["body"]) == r["payload_digest"]
+    assert sha({"prev": r["prev"], "payload_digest": r["payload_digest"]}) == r["digest"]
+    assert r["prev"] == prev
+    prev = r["digest"]
+print("CHAIN VERIFIED, head", prev[:16])</pre></details>
+
+<footer>
+SZLHOLDINGS — governed-AI estate &middot; Deny by default. Signed receipts. Trust never 100%. &middot;
+Raw data: <a href="https://huggingface.co/datasets/SZLHOLDINGS/energy-attested-runs/tree/main/battery-20261115" target="_blank">SZLHOLDINGS/energy-attested-runs</a> dataset &middot;
+Node: vm1-a6000-shared-resident-server (shared-resident; idle draws include co-tenant baseline)
+</footer>
+</div>
+
+<script>
+var RECEIPTS = [], SORTK = "j1k", SORTASC = true;
+
+// canonical JSON matching Python json.dumps(sort_keys=True, separators=(",",":"))
+// - keys sorted, no whitespace, non-ASCII escaped as \uXXXX (Python ensure_ascii)
+// - "measured_joules" is a Python float: whole values emit as "N.0" (JSON.parse in
+//   JS collapses 1245.0 -> 1245, so we restore the Python repr for that field)
+function canonKey(k){ return JSON.stringify(k); }
+function canonVal(v, key){
+  if (v === null) return "null";
+  if (typeof v === "boolean") return v ? "true" : "false";
+  if (typeof v === "number"){
+    var s = String(v);
+    if (key === "measured_joules" && Number.isInteger(v)) s = s + ".0";
+    return s;
+  }
+  if (typeof v === "string"){
+    return JSON.stringify(v).replace(/[^\u0000-\u007F]/g, function(c){
+      var h = c.charCodeAt(0).toString(16);
+      while (h.length < 4) h = "0" + h;
+      return "\\u" + h;
+    });
+  }
+  if (Array.isArray(v)) return "[" + v.map(function(x){ return canonVal(x, key); }).join(",") + "]";
+  var ks = Object.keys(v).sort();
+  return "{" + ks.map(function(k){ return JSON.stringify(k) + ":" + canonVal(v[k], k); }).join(",") + "}";
+}
+function canon(o){ return canonVal(o, ""); }
+
+async function shaHex(s){
+  var d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(d)).map(function(b){ return b.toString(16).padStart(2, "0"); }).join("");
+}
+
+async function verifyChain(){
+  var btn = document.getElementById("vbtn"), res = document.getElementById("vres");
+  if (!window.crypto || !crypto.subtle){
+    res.className = "bad";
+    res.textContent = "Web Crypto unavailable in this context (needs HTTPS). Use the Python snippet below.";
+    return;
+  }
+  btn.disabled = true; res.className = "mini"; res.textContent = "computing " + RECEIPTS.length + " receipts…";
+  var prev = "0".repeat(64), n = 0;
+  try {
+    for (var i = 0; i < RECEIPTS.length; i++){
+      var r = RECEIPTS[i];
+      var bodyDigest = await shaHex(canon(r.body));
+      if (bodyDigest !== r.payload_digest) throw new Error("receipt #" + n + " (" + r.body.model + "): body digest mismatch");
+      var linkDigest = await shaHex(canon({prev: r.prev, payload_digest: r.payload_digest}));
+      if (linkDigest !== r.digest) throw new Error("receipt #" + n + " (" + r.body.model + "): link digest mismatch");
+      if (r.prev !== prev) throw new Error("receipt #" + n + " (" + r.body.model + "): chain link broken");
+      prev = r.digest; n++;
+      if (n % 25 === 0) res.textContent = "computing… " + n + "/" + RECEIPTS.length;
+    }
+    res.className = "ok";
+    res.textContent = "\u2713 CHAIN VERIFIED \u2014 " + n + " receipts, head " + prev.slice(0, 32) + "\u2026  (every SHA-256 digest recomputed locally in your browser; zero trust in this server)";
+  } catch (e) {
+    res.className = "bad";
+    res.textContent = "\u2717 CHAIN BROKEN at " + e.message;
+  }
+  btn.disabled = false;
+}
+
+function parseNote(note){
+  var out = {};
+  if (!note) return out;
+  var re = /([a-zA-Z_0-9]+)=(-?[0-9.]+)/g, m;
+  while ((m = re.exec(note))) out[m[1]] = parseFloat(m[2]);
+  var km = note.match(/kind=([^ ]+)/); if (km) out.kind = km[1];
+  return out;
+}
+function rows(){
+  var last = {};
+  RECEIPTS.forEach(function(r){ last[r.body.model] = r.body; });
+  var list = [];
+  Object.keys(last).forEach(function(mid){
+    var b = last[mid], p = parseNote(b.note || "");
+    list.push({model: mid, label: b.label, j1k: p.j_per_1k_tok || null, load: p.load_J || null,
+      idle: p.idle_W || null, steady: p.steady_W || null, peak: p.peak_W || null,
+      vram: p.vram_MB || null, kind: p.kind || "-", note: b.note || "", tokens: b.tokens});
+  });
+  return list;
+}
+function classify(note){
+  var n = (note || "").toLowerCase();
+  if (n.indexOf("no weights") >= 0) return "No weights in repo (kernel / card / code-only)";
+  if (n.indexOf("gguf") >= 0 && (n.indexOf("not supported") >= 0 || n.indexOf("architecture") >= 0)) return "GGUF architecture unsupported by the measurement stack";
+  if (n.indexOf("watchdog timeout") >= 0) return "Watchdog timeout (model too large / too slow to scan in budget)";
+  if (n.indexOf("retry pass") >= 0) return "Load error, persisted after retry";
+  return "Load / measurement error";
+}
+function render(){
+  var q = document.getElementById("q").value.toLowerCase();
+  var rs = rows().filter(function(r){ return r.model.toLowerCase().indexOf(q) >= 0; });
+  rs.sort(function(a, b){
+    var k = SORTK, x = a[k], y = b[k];
+    if (k === "model") return SORTASC ? a.model.localeCompare(b.model) : b.model.localeCompare(a.model);
+    if (k === "label" || k === "kind"){ x = String(x || ""); y = String(y || ""); return SORTASC ? x.localeCompare(y) : y.localeCompare(x); }
+    if (x === null || x === undefined) x = -Infinity;
+    if (y === null || y === undefined) y = -Infinity;
+    return SORTASC ? x - y : y - x;
+  });
+  var tb = document.querySelector("#lb tbody"); tb.innerHTML = "";
+  var headers = document.querySelectorAll("#lb th");
+  rs.forEach(function(r){
+    var tr = document.createElement("tr");
+    var cls = r.label === "MEASURED" ? "MEASURED" : "UNAVAILABLE";
+    tr.innerHTML = "<td><b>" + r.model.split("/").pop() + "</b> <span class='mini'>" + r.model.split("/")[0] + "/</span></td>"
+      + "<td><span class='tag " + cls + "'>" + r.label + "</span></td>"
+      + "<td class='num'>" + (r.j1k !== null ? r.j1k.toLocaleString() : "\u2014") + "</td>"
+      + "<td class='num'>" + (r.load !== null ? r.load : "\u2014") + "</td>"
+      + "<td class='num'>" + (r.idle !== null ? r.idle : "\u2014") + "</td>"
+      + "<td class='num'>" + (r.steady !== null ? r.steady : "\u2014") + "</td>"
+      + "<td class='num'>" + (r.peak !== null ? r.peak : "\u2014") + "</td>"
+      + "<td class='num'>" + (r.vram !== null ? r.vram : "\u2014") + "</td>"
+      + "<td class='mini'>" + r.kind + "</td>";
+    tr.setAttribute("role", "row");
+    Array.from(tr.cells).forEach(function(cell, index){
+      cell.setAttribute("role", "cell");
+      var label = document.createElement("span");
+      label.className = "cell-label";
+      label.setAttribute("aria-hidden", "true");
+      label.textContent = headers[index].textContent;
+      cell.prepend(label);
+    });
+    tb.appendChild(tr);
+  });
+  var groups = {};
+  rs.filter(function(r){ return r.label !== "MEASURED"; }).forEach(function(r){
+    var c = classify(r.note); (groups[c] = groups[c] || []).push(r);
+  });
+  var el = document.getElementById("unavail"); el.innerHTML = "";
+  var keys = Object.keys(groups).sort(function(a, b){ return groups[b].length - groups[a].length; });
+  if (!keys.length){ el.innerHTML = "<div class='mini'>Everything measured.</div>"; return; }
+  keys.forEach(function(c){
+    var d = document.createElement("div"); d.className = "classgrp";
+    d.innerHTML = "<h4>" + c + " \u2014 " + groups[c].length + "</h4><ul>"
+      + groups[c].map(function(r){ return "<li>" + r.model + "</li>"; }).join("") + "</ul>";
+    el.appendChild(d);
+  });
+}
+document.querySelectorAll("#lb th").forEach(function(th){
+  function syncSortState(){
+    if (SORTK === th.dataset.k) th.setAttribute("aria-sort", SORTASC ? "ascending" : "descending");
+    else th.removeAttribute("aria-sort");
+  }
+  syncSortState();
+  th.querySelector("button").onclick = function(){
+    var k = th.dataset.k;
+    if (SORTK === k) SORTASC = !SORTASC;
+    else { SORTK = k; SORTASC = (k === "model" || k === "j1k"); }
+    document.querySelectorAll("#lb th[aria-sort]").forEach(function(header){ header.removeAttribute("aria-sort"); });
+    syncSortState();
+    render();
+  };
+});
+fetch("data/receipts.jsonl").then(function(r){ return r.text(); }).then(function(t){
+  RECEIPTS = t.trim().split("\n").filter(Boolean).map(JSON.parse);
+  var rs = rows();
+  var meas = rs.filter(function(r){ return r.label === "MEASURED"; }).length;
+  document.getElementById("sTotal").textContent = rs.length;
+  document.getElementById("sMeasured").textContent = meas;
+  document.getElementById("sUnavail").textContent = rs.length - meas;
+  var js = rs.filter(function(r){ return r.j1k !== null; }).map(function(r){ return r.j1k; });
+  document.getElementById("sBest").textContent = js.length ? Math.min.apply(null, js).toLocaleString() : "\u2014";
+  render();
+}).catch(function(e){ document.getElementById("vres").textContent = "Failed to load receipts: " + e; });
+</script>
+</body>
+</html>
