@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-szl-holo-space-v2="szl-energy-ledger">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -72,6 +72,7 @@ summary{min-height:44px;padding:12px 0}
   #lb td:last-child{border-bottom:0}
 }
 </style>
+  <link rel="stylesheet" href="./szl-holo-v2.css" data-szl-holo-space-asset="style-v2" />
 </head>
 <body>
 <div class="wrap">
@@ -299,5 +300,6 @@ fetch("data/receipts.jsonl").then(function(r){ return r.text(); }).then(function
   render();
 }).catch(function(e){ document.getElementById("vres").textContent = "Failed to load receipts: " + e; });
 </script>
+  <script src="./szl-holo-v2.js" defer data-szl-holo-space-asset="script-v2"></script>
 </body>
 </html>
